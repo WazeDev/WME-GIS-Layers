@@ -3,7 +3,7 @@
 // ==UserScript==
 // @name         WME GIS Layers
 // @namespace    https://greasyfork.org/users/45389
-// @version      2026.10.23.00
+// @version      2026.11.22.00
 // @description  Adds GIS layers in WME
 // @author       MapOMatic / JS55CT
 // @match         *://*.waze.com/*editor*
@@ -2507,8 +2507,7 @@
   // **************************************************************************************************************
   const SHOW_UPDATE_MESSAGE = true;
   const SCRIPT_VERSION_CHANGES = [
-    '⚙️ Updated to the WME SDK async mode. No visible change to layers or settings.',
-    '⌨️ Keyboard shortcut keys are now read asynchronously when settings are saved.',
+    '💾 Fixed saving new layer groups. They now persist to storage right away.',
   ];
 
   const GF_URL = 'https://greasyfork.org/scripts/369632-wme-gis-layers';
@@ -7711,23 +7710,23 @@
           title: 'Save current layers and selections as a group',
         })
           .text('Save as Group')
-          .on('click', function () {
+          .on('click', async function () {
             const name = prompt('Enter a name for this group:');
             if (!name || !name.trim()) return;
             settings.layerGroups = settings.layerGroups || {};
             if (settings.layerGroups[name]) {
               if (confirm('Group "' + name + '" exists. Overwrite?')) {
-                doSaveGroup(name, true);
+                await doSaveGroup(name, true);
               }
             } else {
-              doSaveGroup(name, false);
+              await doSaveGroup(name, false);
             }
             /**
              * @param {string} groupName - Name for the saved group.
              * @param {boolean} overwritten - If true, notify user it's an overwrite.
-             * @returns {void}
+             * @returns {Promise<void>}
              */
-            function doSaveGroup(groupName, overwritten) {
+            async function doSaveGroup(groupName, overwritten) {
               settings.layerGroups[groupName] = {
                 selectedSubL1: [...settings.selectedSubL1],
                 visibleLayers: [...settings.visibleLayers],
@@ -7737,7 +7736,8 @@
                 fontFamily: settings.fontFamily,
                 fontSize: settings.fontSize,
               };
-              saveSettingsToStorage();
+              // Must await: saveSettingsToStorage writes to localStorage only after an async shortcut read.
+              await saveSettingsToStorage();
               loadSettingsFromStorage();
               populateGroupSelect();
               alert('Layer group saved as "' + groupName + '"' + (overwritten ? ' (overwritten)' : ''));
