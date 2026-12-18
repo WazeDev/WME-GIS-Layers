@@ -3,7 +3,7 @@
 // ==UserScript==
 // @name         WME GIS Layers (multisource test)
 // @namespace    https://greasyfork.org/users/45389
-// @version      2026.12.18.00
+// @version      2026.12.18.01
 // @description  Adds GIS layers in WME
 // @author       MapOMatic / JS55CT
 // @match         *://*.waze.com/*editor*
@@ -5932,8 +5932,6 @@
     lastToken.cancel = true;
     lastToken = { cancel: false, features: [], layersProcessed: 0 };
 
-    // Reset UI layer status
-    $('.gis-subL1-layer-label').css({});
 
     let _layersCleared = false;
     let layersToFetch = [];
@@ -5945,6 +5943,9 @@
       _layersCleared = true;
       layersToFetch = await getFetchableLayers(true, true);
       fetchViews = layersToFetch.flatMap((gisLayer) => expandToSources(gisLayer, zoom));
+
+      // Reset label state for layers being fetched, so colors reflect only this fetch
+      [...new Set(fetchViews.map((view) => view.id))].forEach((id) => $(`#gis-layer-${id}-container > label`).css('color', '').attr('title', ''));
 
       // Layer id -> source indexes that are still being fetched
       const activeSources = new Map();
@@ -6269,7 +6270,7 @@
 
       // Build structured results for debugging/logging/user feedback
       const hostResultsSummary = {};
-      const failedLayerIds = new Set();
+      const failuresById = {}; // layer id -> failed sources, used for the label state
       allHostResults.forEach(({ hostname, results }) => {
         const successful = [];
         const failed = [];
@@ -6302,7 +6303,10 @@
             if (result.reason.type === 'cancelled') {
               logDebug(`Layer ${layer.id} request was cancelled`);
             } else {
-              failedLayerIds.add(layer.id);
+              failuresById[layer.id] = [
+                ...(failuresById[layer.id] || []),
+                { sourceIdx: layer.sourceIdx ?? 0, hostname: layer.hostname, message: result.reason.error?.message || result.reason.message || 'Unknown error' },
+              ];
               failed.push({
                 ...layerInfo,
                 fetchUrl: result.reason.fetchUrl,
@@ -6321,8 +6325,20 @@
         };
       });
 
-      // A layer with any failed source stays red, even if another source succeeded and turned it green
-      failedLayerIds.forEach((id) => $(`#gis-layer-${id}-container > label`).css('color', 'red'));
+      // Final label state per layer: green (no failures, set during drawing), amber (some sources failed), red (every source failed)
+      const totalSources = {};
+      fetchViews.forEach((view) => {
+        totalSources[view.id] = (totalSources[view.id] || 0) + 1;
+      });
+      Object.entries(failuresById).forEach(([id, failures]) => {
+        const $label = $(`#gis-layer-${id}-container > label`);
+        const details = failures.map((f) => `Source ${f.sourceIdx + 1} (${f.hostname}): ${f.message}`).join('\n');
+        if (failures.length === totalSources[id]) {
+          $label.css('color', 'red').attr('title', `All sources failed:\n${details}`);
+        } else {
+          $label.css('color', '#e08a00').attr('title', `${failures.length} of ${totalSources[id]} sources failed:\n${details}`);
+        }
+      });
 
       // Log/Show final summary by host
       logDebug(`Fetch completed - ${successCount}/${fetchViews.length} sources:`, hostResultsSummary);
