@@ -1210,6 +1210,8 @@
 // @connect www3.multco.us
 // @connect www7.co.union.oh.us
 // @connect xara1-4.cityofpetaluma.net
+// @downloadURL https://update.greasyfork.org/scripts/369632/WME%20GIS%20Layers.user.js
+// @updateURL https://update.greasyfork.org/scripts/369632/WME%20GIS%20Layers.meta.js
 // ==/UserScript==
 
 /* global $, WazeWrap, _, turf, ESTreeProcessor, bootstrap, OpenLayers, wmeGisLBBOX */
@@ -1758,6 +1760,56 @@
 
 .wme-gis-panel .settings-section.collapsed .settings-section-body {
   display: none;
+}
+
+/* Layer Groupings on the Layers tab */
+.wme-gis-panel .gis-layer-groupings {
+  margin: 8px 0;
+}
+
+.wme-gis-panel .gis-layer-groupings .settings-section-header {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+}
+
+.wme-gis-panel .gis-layer-groupings .settings-section-body {
+  display: grid;
+  gap: 6px;
+}
+
+.wme-gis-panel .gis-layer-groupings.collapsed .settings-section-body {
+  display: none;
+}
+
+.wme-gis-panel .gis-layer-groupings select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 7px 6px;
+  border: 1px solid;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.wme-gis-panel .gis-layer-groupings .grouping-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 5px;
+}
+
+.wme-gis-panel .gis-layer-groupings .btn-full,
+.wme-gis-panel .gis-layer-groupings .btn-secondary-modern {
+  padding: 7px 6px;
+  font-size: 11px;
+  min-width: 0;
+}
+
+.wme-gis-panel .gis-layer-groupings button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
 }
 
 /* Setting Item Block */
@@ -3001,6 +3053,7 @@
    * @property {boolean} removeNewLines - Whether to remove new lines from names/labels.
    * @property {Object.<string, boolean>} collapsedSections - Map of section names (region codes, etc) to collapsed state.
    * @property {Object.<string, LayerGroupSettings>} layerGroups - Map of group names to per-group settings.
+   * @property {boolean} layerGroupingsCollapsed - Whether the Layers tab groupings section is collapsed.
    * @property {string} addrLabelDisplay - Display mode for address labels ("all" in this sample).
    * @property {string} socrataAppToken - Token for Socrata API access.
    * @property {string} fontFamily - Font family for GIS layer labels (e.g., "Arial, sans-serif", "inherit").
@@ -3018,6 +3071,8 @@
    * @type {Settings }
    */
   let settings = /** @type {any} */ ({});
+  let selectedLayerGroup = null;
+  let layerGroupAction = null;
 
   /** @type {boolean} */
   let ignoreFetch = false;
@@ -3474,6 +3529,7 @@
       removeNewLines: false,
       collapsedSections: {},
       layerGroups: {},
+      layerGroupingsCollapsed: false,
       addrLabelDisplay: 'all',
       socrataAppToken: '',
       fontFamily: 'inherit',
@@ -6850,7 +6906,7 @@
       ),
     );
 
-    $regionSelector.append($regionHeader, $regionBody, $clearAllRow, $filterRow);
+    $regionSelector.append($regionHeader, $regionBody, $clearAllRow, buildLayerGroupingsSection(), $filterRow);
 
     // ========== SEARCH BAR ==========
     const $searchContainer = $('<div>', { style: 'padding:0;position:relative;margin-bottom:10px;' }).append(
@@ -7176,15 +7232,12 @@
    * - Labels: Address display options (HN, Street, Both, None), font family/size selectors
    * - Label Popup: Show/Hide toggle for the layer labels popup window
    * - Appearance: Fill parcels toggle for polygon rendering style
-   * - Custom Groups: Manage saved layer/region groups, Load All Layers button
    * - Tyler/Socrata Token: API token management with save/remove functionality
    *
    * Features:
    * - Pill-style radio buttons for address display and popup visibility
    * - Dropdown selectors for font family and numeric input for font size
    * - Token input field with password masking when saved
-   * - "Manage Custom Groups" button to open group manager dialog
-   * - "Load All Layers" button for bulk layer loading
    * - Modern blue theme with consistent styling across all controls
    * - Full dark mode support matching WME Editor theme
    *
@@ -7193,7 +7246,7 @@
    * - settings: Object containing UI/user state/settings (addrLabelDisplay, fontFamily, fontSize, fillParcels, socrataAppToken, etc.)
    * - SCRIPT_AUTHOR: String for author/contact (for tooltips)
    * - jQuery ($)
-   * - Event/callback handlers: onFillParcelsCheckedChanged, onGisAddrDisplayChange, openLayerGroupManagerDialog, saveSettingsToStorage, loadSpreadsheetAsync, initTab, logDebug, logError, togglePopupVisibility
+   * - Event/callback handlers: onFillParcelsCheckedChanged, onGisAddrDisplayChange, saveSettingsToStorage, logDebug, logError, togglePopupVisibility
    * - isPopupVisible: Boolean flag for popup state (mutated)
    *
    * Side Effects:
@@ -7322,26 +7375,6 @@
     $displayBody.append($fillParcelsToggle);
     $displaySection.append($displayHeader, $displayBody);
 
-    // ========== LAYER GROUPINGS SECTION (Collapsed by default) ==========
-    const $groupingsSection = $('<div>', { class: 'settings-section collapsed' });
-    const $groupingsHeader = $('<div>', { class: 'settings-section-header' }).append(
-      $('<div>', { class: 'settings-section-title' }).append($('<i>', { class: 'fa fa-layer-group' }), $('<span>').text('Layer Groupings')),
-      $('<i>', { class: 'fa fa-chevron-down section-toggle-icon' }),
-    );
-    const $groupingsBody = $('<div>', { class: 'settings-section-body' });
-
-    $groupingsBody.append(
-      $('<p>', { class: 'section-description' }).text('Save and manage your custom layer configurations for quick recall.'),
-      $('<button>', { id: 'gis-manager-launch-btn', class: 'btn-full' }).append($('<i>', { class: 'fa fa-cog' }), 'Manage Custom Groups'),
-      $('<button>', {
-        id: 'gis-load-all-btn',
-        class: 'btn-full',
-        style: 'margin-top:8px;background:linear-gradient(to bottom, #5d934a 0%, #548342 100%);border:1px solid #406927;',
-        title: 'Load ALL country/state/region layers for custom grouping (slower)',
-      }).append($('<i>', { class: 'fa fa-download' }), 'Load All Layers'),
-    );
-    $groupingsSection.append($groupingsHeader, $groupingsBody);
-
     // ========== API TOKENS SECTION (Collapsed by default) ==========
     const $tokensSection = $('<div>', { class: 'settings-section collapsed' });
     const $tokensHeader = $('<div>', { class: 'settings-section-header' }).append(
@@ -7374,7 +7407,7 @@
     $tokensSection.append($tokensHeader, $tokensBody);
 
     // ========== ASSEMBLE ALL SECTIONS ==========
-    $settingsContainer.append($labelsSection, $displaySection, $groupingsSection, $tokensSection);
+    $settingsContainer.append($labelsSection, $displaySection, $tokensSection);
 
     // Clear and set the settings panel
     $('#panel-gis-layers-settings').empty().append($settingsContainer);
@@ -7382,7 +7415,7 @@
     // ========== EVENT HANDLERS ==========
 
     // Collapsible section headers
-    $('.settings-section-header').on('click', function () {
+    $settingsContainer.find('.settings-section-header').on('click', function () {
       $(this).closest('.settings-section').toggleClass('collapsed');
     });
 
@@ -7437,24 +7470,6 @@
 
     // Fill parcels toggle
     $('#fill-parcels').on('change', onFillParcelsCheckedChanged);
-
-    // Manage Custom Groups button
-    $('#gis-manager-launch-btn').on('click', openLayerGroupManagerDialog);
-
-    // Load All Layers button
-    $('#gis-load-all-btn').on('click', async function () {
-      $(this).prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Loading...');
-      try {
-        await loadSpreadsheetAsync('ALL', 'ALL');
-        await initTab(false);
-        logDebug('All layers loaded!');
-        alert('All layers loaded successfully!');
-      } catch (e) {
-        logError(`Error in load all Layers: ${e.message || e}`);
-        alert(`Failed to load all layers: ${e.message || e}`);
-      }
-      $(this).prop('disabled', false).html('<i class="fa fa-download"></i> Load All Layers');
-    });
 
     // Save/Remove Token button (toggles based on whether token is set)
     $('#save-socrata-token-btn')
@@ -7623,6 +7638,145 @@
   }
 
   /**
+   * Whether a name refers to an actual saved group, not an inherited property.
+   */
+  function hasLayerGroup(name) {
+    return typeof name === 'string' && Object.prototype.hasOwnProperty.call(settings.layerGroups || {}, name);
+  }
+
+  function populateSavedLayerGroups($select, selected) {
+    const names = Object.keys(settings.layerGroups || {});
+    $select.empty().append(
+      $('<option>', { disabled: true, selected: true, text: names.length ? 'Select group...' : 'No groups saved' }),
+    );
+    names.forEach((name) => {
+      $select.append($('<option>', { value: name, text: name, title: name }));
+    });
+    if (hasLayerGroup(selected)) $select.val(selected);
+  }
+
+  /**
+   * Refresh sidebar controls after saving, deleting, loading, or rebuilding.
+   */
+  function refreshLayerGroupings() {
+    const $select = $('#gis-inline-layer-group-select');
+    if (!hasLayerGroup(selectedLayerGroup)) selectedLayerGroup = null;
+    populateSavedLayerGroups($select, selectedLayerGroup);
+    const busy = layerGroupAction !== null;
+    $select.prop('disabled', busy || !Object.keys(settings.layerGroups || {}).length);
+    $('#gis-inline-layer-group-load')
+      .prop('disabled', busy || !hasLayerGroup(selectedLayerGroup))
+      .text(layerGroupAction === 'group' ? 'Loading...' : 'Load Group');
+    $('#gis-manager-launch-btn').prop('disabled', busy);
+    $('#gis-load-all-btn')
+      .prop('disabled', busy)
+      .text(layerGroupAction === 'all' ? 'Loading...' : 'Load All Layers');
+    $('#gis-layer-group-dialog button').prop('disabled', busy);
+  }
+
+  /**
+   * Build the grouping section on the Layers tab. All handlers belong to its
+   * newly created nodes, so rebuilding the tab needs no global listeners.
+   */
+  function buildLayerGroupingsSection() {
+    const $section = $('<div>', { class: 'settings-section gis-layer-groupings' })
+      .toggleClass('collapsed', settings.layerGroupingsCollapsed === true);
+    const $header = $('<button>', {
+      type: 'button',
+      class: 'settings-section-header',
+      'aria-controls': 'gis-inline-groupings-body',
+      'aria-expanded': String(settings.layerGroupingsCollapsed !== true),
+    }).append(
+      $('<span>', { class: 'settings-section-title' }).append($('<i>', { class: 'fa fa-folder-open', 'aria-hidden': 'true' }), $('<span>').text('Layer Groupings')),
+      $('<i>', { class: 'fa fa-chevron-down section-toggle-icon', 'aria-hidden': 'true' }),
+    ).on('click', function () {
+      settings.layerGroupingsCollapsed = !$section.hasClass('collapsed');
+      $section.toggleClass('collapsed', settings.layerGroupingsCollapsed);
+      $header.attr('aria-expanded', String(!settings.layerGroupingsCollapsed));
+      persistSettingsToStorage();
+    });
+    const $select = $('<select>', {
+      id: 'gis-inline-layer-group-select',
+      class: 'gis-dialog-select',
+      'aria-label': 'Saved layer group',
+    }).on('change', function () {
+      selectedLayerGroup = $(this).val();
+      $('#gis-inline-layer-group-load').prop('disabled', layerGroupAction !== null || !hasLayerGroup(selectedLayerGroup));
+    });
+    populateSavedLayerGroups($select, selectedLayerGroup);
+    const busy = layerGroupAction !== null;
+    $select.prop('disabled', busy || !Object.keys(settings.layerGroups || {}).length);
+    const $load = $('<button>', {
+      type: 'button', id: 'gis-inline-layer-group-load', class: 'btn-full',
+      disabled: busy || !hasLayerGroup(selectedLayerGroup),
+    }).text(layerGroupAction === 'group' ? 'Loading...' : 'Load Group').on('click', async function () {
+      await loadSavedLayerGroup(selectedLayerGroup);
+    });
+    const $manage = $('<button>', {
+      type: 'button', id: 'gis-manager-launch-btn', class: 'btn-secondary-modern', disabled: busy,
+      title: 'Save, overwrite, delete or clear layer groups',
+    }).text('Manage Groups').on('click', openLayerGroupManagerDialog);
+    const $all = $('<button>', {
+      type: 'button', id: 'gis-load-all-btn', class: 'btn-full', disabled: busy,
+      style: 'background:linear-gradient(to bottom, #5d934a 0%, #548342 100%);border:1px solid #406927;',
+      title: 'Load ALL country/state/region layers for custom grouping (slower)',
+    }).text(layerGroupAction === 'all' ? 'Loading...' : 'Load All Layers').on('click', async function () {
+      if (layerGroupAction !== null) return;
+      layerGroupAction = 'all';
+      refreshLayerGroupings();
+      try {
+        await loadSpreadsheetAsync('ALL', 'ALL');
+        await initTab(false);
+        logDebug('All layers loaded!');
+        alert('All layers loaded successfully!');
+      } catch (e) {
+        logError(`Error in load all Layers: ${e.message || e}`);
+        alert(`Failed to load all layers: ${e.message || e}`);
+      } finally {
+        layerGroupAction = null;
+        refreshLayerGroupings();
+      }
+    });
+    return $section.append(
+      $header,
+      $('<div>', { id: 'gis-inline-groupings-body', class: 'settings-section-body' })
+        .append($select, $('<div>', { class: 'grouping-actions' }).append($load, $manage), $all),
+    );
+  }
+
+  /**
+   * Shared native loading action for the sidebar and group manager.
+   * Retains the existing GIS-L group settings and initialization sequence.
+   */
+  async function loadSavedLayerGroup(group) {
+    if (layerGroupAction !== null || !hasLayerGroup(group)) return false;
+    selectedLayerGroup = group;
+    layerGroupAction = 'group';
+    refreshLayerGroupings();
+    try {
+      const grp = settings.layerGroups[group];
+      settings.selectedSubL1 = [...grp.selectedSubL1];
+      settings.visibleLayers = [...grp.visibleLayers];
+      settings.collapsedSections = { ...grp.collapsedSections };
+      settings.addrLabelDisplay = grp.addrLabelDisplay;
+      settings.fillParcels = grp.fillParcels;
+      if (grp.fontFamily !== undefined) settings.fontFamily = grp.fontFamily;
+      if (grp.fontSize !== undefined) settings.fontSize = grp.fontSize;
+      await saveSettingsToStorage();
+      loadSettingsFromStorage();
+      await initGui(false);
+      return true;
+    } catch (e) {
+      logError(`Error loading layer group: ${e.message || e}`);
+      alert(`Failed to load layer group: ${e.message || e}`);
+      return false;
+    } finally {
+      layerGroupAction = null;
+      refreshLayerGroupings();
+    }
+  }
+
+  /**
    * Opens the GIS Layer Group Manager dialog for managing saved layer/region groups.
    *
    * Features:
@@ -7714,7 +7868,7 @@
             const name = prompt('Enter a name for this group:');
             if (!name || !name.trim()) return;
             settings.layerGroups = settings.layerGroups || {};
-            if (settings.layerGroups[name]) {
+            if (hasLayerGroup(name)) {
               if (confirm('Group "' + name + '" exists. Overwrite?')) {
                 await doSaveGroup(name, true);
               }
@@ -7727,7 +7881,7 @@
              * @returns {Promise<void>}
              */
             async function doSaveGroup(groupName, overwritten) {
-              settings.layerGroups[groupName] = {
+              Object.defineProperty(settings.layerGroups, groupName, { configurable: true, enumerable: true, writable: true, value: {
                 selectedSubL1: [...settings.selectedSubL1],
                 visibleLayers: [...settings.visibleLayers],
                 collapsedSections: { ...settings.collapsedSections },
@@ -7735,11 +7889,12 @@
                 fillParcels: settings.fillParcels,
                 fontFamily: settings.fontFamily,
                 fontSize: settings.fontSize,
-              };
+              } });
               // Must await: saveSettingsToStorage writes to localStorage only after an async shortcut read.
               await saveSettingsToStorage();
               loadSettingsFromStorage();
               populateGroupSelect();
+              refreshLayerGroupings();
               alert('Layer group saved as "' + groupName + '"' + (overwritten ? ' (overwritten)' : ''));
             }
           }),
@@ -7764,16 +7919,7 @@
      * @returns {void}
      */
     function populateGroupSelect() {
-      $groupSelect.empty();
-      const groups = settings.layerGroups || {};
-      if (Object.keys(groups).length === 0) {
-        $groupSelect.append($('<option>', { disabled: true, selected: true, text: 'No groups saved' }));
-        return;
-      }
-      $groupSelect.append($('<option>', { selected: true, disabled: true, text: 'Select group...' }));
-      Object.keys(groups).forEach((groupName) => {
-        $groupSelect.append($('<option>', { value: groupName, text: groupName, title: groupName }));
-      });
+      populateSavedLayerGroups($groupSelect, selectedLayerGroup);
     }
     populateGroupSelect();
 
@@ -7791,7 +7937,7 @@
           .text('Load Group')
           .on('click', async function () {
             const group = $groupSelect.val();
-            if (typeof group !== 'string' || !(settings.layerGroups && settings.layerGroups[group])) {
+            if (!hasLayerGroup(group)) {
               if (typeof WazeWrap !== 'undefined' && WazeWrap.Alerts && typeof WazeWrap.Alerts.info === 'function') {
                 WazeWrap.Alerts.info(scriptName, 'Please select a group to load.');
               } else {
@@ -7799,18 +7945,7 @@
               }
               return;
             }
-            const grp = settings.layerGroups[group];
-            settings.selectedSubL1 = [...grp.selectedSubL1];
-            settings.visibleLayers = [...grp.visibleLayers];
-            settings.collapsedSections = { ...grp.collapsedSections };
-            settings.addrLabelDisplay = grp.addrLabelDisplay;
-            settings.fillParcels = grp.fillParcels;
-            if (grp.fontFamily !== undefined) settings.fontFamily = grp.fontFamily;
-            if (grp.fontSize !== undefined) settings.fontSize = grp.fontSize;
-            await saveSettingsToStorage();
-            loadSettingsFromStorage();
-            await initGui(false);
-            $dlg.remove();
+            if (await loadSavedLayerGroup(group)) $dlg.remove();
           }),
         $('<button>', {
           class: 'GISGroupDlg-btn btn-secondary-modern',
@@ -7819,15 +7954,16 @@
           .text('Delete Group')
           .on('click', async function () {
             const group = $groupSelect.val();
-            if (typeof group !== 'string' || !(settings.layerGroups && settings.layerGroups[group])) {
+            if (!hasLayerGroup(group)) {
               alert('Please select a group to delete.');
               return;
             }
             if (confirm('Delete group "' + group + '"?\nThis cannot be undone!')) {
               delete settings.layerGroups[group];
-              saveSettingsToStorage();
+              await saveSettingsToStorage();
               loadSettingsFromStorage();
               populateGroupSelect();
+              refreshLayerGroupings();
               alert('Group "' + group + '" deleted.');
             }
           }),
