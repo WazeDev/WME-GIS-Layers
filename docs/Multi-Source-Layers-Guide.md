@@ -1,6 +1,6 @@
-# Guide: Multi-Source Layers (BETA)
+# Guide: Multi-Source Layers
 
-> **Status:** Beta. This describes the test build `WME-GIS-Layers-multisource.user.js`. It has been syntax-checked but not yet tested in WME.
+> **Status:** Beta. Included in `WME-GIS-Layers.js`.
 
 A **layer** is one checkbox in the GIS Layers tab. Until now, one sheet row was one layer. With multi-source layers, several rows that share the same `id` become one checkbox that can draw several data feeds ("sources"), each with its own URL, filter, style, and zoom range.
 
@@ -26,7 +26,7 @@ Result: one checkbox, `California Roads`. It fetches two sources. Major roads sh
 ## The Rules at a Glance
 
 1. Rows with the same `id` belong to the same checkbox. Rows with a new `id` start a new layer.
-2. The **first enabled row** for an `id` decides the layer-level fields. Every later row only adds a source.
+2. The **first row** for an `id` that is enabled, allowed for the user, and in the loaded subdivision decides the layer-level fields. Every later row only adds a source.
 3. Each row contributes **source fields**: its own URL, filter, labels, style, and zoom settings.
 4. A row with `enabled` other than `1` is **dropped on its own**. The rest of the layer is unaffected.
 5. Permissions (`restrictTo`) are checked **per row**. A row the user can't access is skipped.
@@ -36,7 +36,7 @@ Result: one checkbox, `California Roads`. It fetches two sources. Major roads sh
 
 ## 1. The First Row
 
-The first enabled row sets the **layer-level** fields. These belong to the checkbox as a whole:
+The first enabled row (as defined in rule 2) sets the **layer-level** fields. These belong to the checkbox as a whole:
 
 | Field              | Where it comes from             | Notes                                                                   |
 | ------------------ | ------------------------------- | ----------------------------------------------------------------------- |
@@ -56,7 +56,7 @@ Platform (`ArcGIS`, `SocrataV2`, `SocrataV3`, `Other`) and `hostname` are also d
 
 **Keep these the same on every row with one `id`:**
 
-- `country` and `subL1`. The layer is placed by its first enabled row, so a row for another subdivision is not shown in its own place.
+- `country` and `subL1`. The layer is placed in the subdivision of its first row. Mixing subdivisions under one `id` is not supported: a row for another subdivision joins the existing layer and shows under that layer's checkbox.
 - `subL2`. Only the first enabled row's value is used when deciding whether the layer is in view.
 
 **Retiring a source.** Set that row's `enabled` to something other than `1`. The other sources keep working, and the name still comes from the first remaining enabled row.
@@ -77,12 +77,12 @@ Platform (`ArcGIS`, `SocrataV2`, `SocrataV3`, `Other`) and `hostname` are also d
 
 **Example:** `id = us-ca-parcels`
 
-| Row | `restrictTo` | A rank 3 user sees | A rank 5 user sees |
+| Row | `restrictTo` | A rank 3 user sees | A rank 5 user (not an AM) sees |
 | --- | ------------ | ------------------ | ------------------ |
-| 1   | `R5+AM`      | Row 1 skipped      | Row 1 used         |
+| 1   | `R5+AM`      | Row 1 skipped      | Row 1 skipped         |
 | 2   | (blank)      | Row 2 used         | Row 2 used         |
 
-The rank 3 user gets a one-source layer with row 2's data. The rank 5 user gets both sources.
+The rank 3 user and the rank 5 non-AM user each get a one-source layer with row 2's data. A rank 5 area manager gets both sources, because `R5+AM` also requires area manager status.
 
 If no row is allowed, the layer is not shown at all.
 
@@ -166,10 +166,10 @@ Two sources in one layer can look different. For example, major roads can be red
 ## 7. Limits
 
 - All rows for one `id` should be in the same country, subdivision, and `subL2`. `subL2` is layer-level, so a statewide source and a county source in one layer share one "in view" check. See [Keep these the same](#1-the-first-row).
-- Name, `oneTimeAlert`, `restrictTo` (fallback), `subL2`, and `country`/`subL1` come from the first enabled row only.
+- Name, `oneTimeAlert`, `restrictTo` (fallback), `subL2`, and `country`/`subL1` come from the first enabled, allowed row only. "Allowed" is per user, so different users can get different names.
 - The zoom slider and offset apply to every source.
 - Points are de-duplicated within each source only. Features from different sources at the same spot are both drawn.
-- User-selectable filters are not yet supported. Phase 2 will offer sheet-defined presets only. Free text is not planned for now. See [Multi-Source-Layers-Proposal](Multi-Source-Layers-Proposal.md).
+- User-selectable filters are not yet supported. Phase 2 will offer sheet-defined presets only. Free text is not planned for now.
 
 ---
 

@@ -34,6 +34,7 @@ This sheet configures WME GIS Layers. Each row defines a layer. Use the descript
     - [How It Works](#how-it-works)
     - [Permission Checking](#permission-checking)
     - [oneTimeAlert _(optional)_](#onetimealert-optional)
+  - [Multi-Source Layers](#multi-source-layers)
   - [Tips \& Best Practices](#tips--best-practices)
   - [Validation Checklist](#validation-checklist)
 
@@ -45,7 +46,7 @@ This sheet configures WME GIS Layers. Each row defines a layer. Use the descript
 | `country`             | ISO 3166-1 alpha-3 code for the country the layer covers.                           | `USA`, `CAN`, `FRA`                                        |
 | `subL1`               | Top-level subdivision (state/province) code, **UPPERCASE**.                         | `CA`, `TX`, `ON`, `FRA`                                    |
 | `name`                | Display name for the layer (as seen in UI).                                         | `California Roads`                                         |
-| `id`                  | Unique identifier, typically country, region, type (lowercase, dashes/underscores). | `us-ca-roads`, `can-on-huron-co-streets`                   |
+| `id`                  | Layer key (checkbox), typically country, region, type (lowercase, dashes/underscores). Rows sharing an `id` are sources of one layer. | `us-ca-roads`, `can-on-huron-co-streets`                   |
 | `subL2`               | (Optional) Comma-separated list of second-level subdivisions (counties/regions).    | `Huron`, `Toronto, Peel`                                   |
 | `url`                 | GIS service endpoint (ArcGIS, Socrata, etc). Paste full feature-layer URL.          | `https://.../FeatureServer/0`                              |
 | `where`               | (Optional) Filter string (SQL or service-specific syntax) to limit results.         | `STATE_NAME='CA'`                                          |
@@ -54,8 +55,8 @@ This sheet configures WME GIS Layers. Each row defines a layer. Use the descript
 | `style`               | Layer style. `"roads"` for lines; other styles as needed (see docs).                | `roads`, `state_points`                                    |
 | `visibleAtZoom`       | (Optional) Minimum zoom level where layer is shown. Leave blank for default.        | `Default` is 18                                            |
 | `labelsVisibleAtZoom` | (Optional) Minimum zoom for showing labels. Leave blank for default.                | `Default` is `visibleAtZoom` -1 or 17                      |
-| `enabled`             | `1` to enable/show; `0` or blank to disable/hide.                                   | `1`                                                        |
-| `restrictTo`          | (Optional) Restrict layer by ranks/usernames. `"AM"` for Area Managers.             | `R5+AM`, `MapOMatic,AM`                                    |
+| `enabled`             | `1` to enable/show; `0` or blank to disable/hide. Set per row: other rows with the same `id` are unaffected.                                   | `1`                                                        |
+| `restrictTo`          | (Optional) Restrict by ranks/usernames. Checked per row; a row the user cannot access is skipped. `"AM"` for Area Managers.             | `R5+AM`, `MapOMatic,AM`                                    |
 | `oneTimeAlert`        | (Optional) Message shown to user once when layer is enabled.                        | `For AMs only!`                                            |
 
 ---
@@ -89,7 +90,9 @@ Human-friendly layer name:
 
 ### <u>id</u>
 
-Unique, lowercase identifier: combine country, region, type`.
+Lowercase identifier: combine country, region, type.
+
+Rows that share an `id` become one checkbox with several sources. Use the same `id` only for extra feeds of the same layer, and a new `id` for a new layer. See [Multi-Source Layers](#multi-source-layers).
 
 ```text
 us-ca-alameda-city-pts
@@ -493,9 +496,21 @@ Message (info/caution) shown to the user once when they enable the layer in the 
 
 ---
 
+## Multi-Source Layers
+
+Rows with the same `id` form one checkbox that can draw several feeds (sources). Each source keeps its own `url`, `where`, `labelFields`, `processLabel`, `style`, and zoom settings. Full details are in the [Multi-Source Layers Guide](Multi-Source-Layers-Guide.md). When adding a source row:
+
+- Use the same `id`, `country`, `subL1`, and `subL2` as the other rows of the layer.
+- The first row that is enabled, allowed for the user, and in the loaded subdivision sets the `name`, `oneTimeAlert`, `subL2`, and fallback `restrictTo`. Put the row you want as the name first.
+- `enabled` and `restrictTo` apply per row. A disabled or restricted row is skipped without affecting the other rows.
+- Rows with the same `url`, `where`, `style`, and `labelFields` are duplicates. Only the first is kept.
+- The checkbox label shows fetch status: green (every source succeeded and returned features), amber (some sources failed), or red (every source failed).
+
+---
+
 ## Tips & Best Practices
 
-- **id** must be globally unique
+- **id** identifies a layer. Reuse it only for extra sources of that same layer
 - **url** should directly return GIS features—not a web page!
 - Use `"roads"` style for road/line layers
 - Only official codes for country/subdivision
@@ -507,7 +522,7 @@ Message (info/caution) shown to the user once when they enable the layer in the 
 
 - Required fields (`country`, `subL1`, `name`, `id`, `url`) are filled
 - **url** returns valid GIS data (test it!)
-- **id** does not duplicate any other layer
+- **id** is new, or is shared only by rows of the same layer (multi-source)
 - Any `processLabel` code returns a label string
 - Zoom levels fit map plan
 - Each loaded layer is logged with metadata and timing info (ID, name, source, fetch/processing time), for troubleshooting and validation.

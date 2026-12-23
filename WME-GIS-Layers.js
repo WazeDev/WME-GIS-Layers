@@ -3,7 +3,7 @@
 // ==UserScript==
 // @name         WME GIS Layers
 // @namespace    https://greasyfork.org/users/45389
-// @version      2026.11.22.00
+// @version      2026.12.23.00
 // @description  Adds GIS layers in WME
 // @author       MapOMatic / JS55CT
 // @match         *://*.waze.com/*editor*
@@ -36,7 +36,6 @@
 // @connect agomaps.larimer.org
 // @connect ags.agdmaps.com
 // @connect ags.bhamaps.com
-// @connect ags.kitsap.gov
 // @connect ags.myokaloosa.com
 // @connect ags.roseville.ca.us
 // @connect ags1.wgxtreme.com
@@ -68,6 +67,7 @@
 // @connect arcgis.co.henry.ga.us
 // @connect arcgis.co.lancaster.pa.us
 // @connect arcgis.dvrpc.org
+// @connect arcgis.eriecounty.oh.gov
 // @connect arcgis.forneytx.gov
 // @connect arcgis.gis.lacounty.gov
 // @connect arcgis.kingsporttn.gov
@@ -112,6 +112,7 @@
 // @connect barrygis.integritygis.com
 // @connect batesgis.integritygis.com
 // @connect bcgis.baltimorecountymd.gov
+// @connect bcgis.browncountywi.gov
 // @connect bcgis.brunswickcountync.gov
 // @connect bcgishub.broward.org
 // @connect bcmaps.bradfordco.org
@@ -230,6 +231,7 @@
 // @connect geoweb02.ci.richmond.ca.us
 // @connect gis-2.warrencountyny.gov
 // @connect gis-erd-der.gnb.ca
+// @connect gis-public.sandiegocounty.gov
 // @connect gis-server.co.becker.mn.us
 // @connect gis-server.co.montezuma.co.us
 // @connect gis.aacounty.org
@@ -268,7 +270,6 @@
 // @connect gis.bransonmo.gov
 // @connect gis.brevardfl.gov
 // @connect gis.broomecountyny.gov
-// @connect gis.browncountywi.gov
 // @connect gis.buncombecounty.org
 // @connect gis.burkenc.org
 // @connect gis.burleighco.com
@@ -289,7 +290,6 @@
 // @connect gis.chippewa.mn
 // @connect gis.chisagocountymn.gov
 // @connect gis.ci.janesville.wi.us
-// @connect gis.ci.waco.tx.us
 // @connect gis.ci.woodburn.or.us
 // @connect gis.citruspa.org
 // @connect gis.cityofaikensc.gov
@@ -357,6 +357,7 @@
 // @connect gis.crcog.org
 // @connect gis.crowwing.us
 // @connect gis.cstx.gov
+// @connect gis.cuyahogacounty.gov
 // @connect gis.cuyahogacounty.us
 // @connect gis.danville-va.gov
 // @connect gis.daviecountync.gov
@@ -400,6 +401,7 @@
 // @connect gis.greensboro-nc.gov
 // @connect gis.gscplanning.com
 // @connect gis.haldimandcounty.ca
+// @connect gis.hamiltontn.gov
 // @connect gis.hardeecounty.net
 // @connect gis.harnett.org
 // @connect gis.hartford.gov
@@ -412,8 +414,8 @@
 // @connect gis.indy.gov
 // @connect gis.interdev.com
 // @connect gis.iowadot.gov
-// @connect gis.itd.idaho.gov
 // @connect gis.jacksonnc.org
+// @connect gis.jeffersoncountywi.gov
 // @connect gis.johnsoncitytn.org
 // @connect gis.johnsoncountyiowa.gov
 // @connect gis.kalamazoocity.org
@@ -475,7 +477,6 @@
 // @connect gis.mytoddcounty.com
 // @connect gis.napa.ca.gov
 // @connect gis.nashcountync.gov
-// @connect gis.nassaucountyny.gov
 // @connect gis.nccde.org
 // @connect gis.ne.gov
 // @connect gis.neccog.org
@@ -509,7 +510,7 @@
 // @connect gis.pinal.gov
 // @connect gis.pittcountync.gov
 // @connect gis.pittsburgca.gov
-// @connect gis.polk-county.net
+// @connect gis.polkfl.gov
 // @connect gis.popecountymn.gov
 // @connect gis.port-orange.org
 // @connect gis.pottcounty-ia.gov
@@ -540,6 +541,7 @@
 // @connect gis.steele.mn
 // @connect gis.stlouiscountymn.gov
 // @connect gis.stmaryscountymd.gov
+// @connect gis.suffolkcountyny.gov
 // @connect gis.sullivanny.us
 // @connect gis.sumtercountyfl.gov
 // @connect gis.surryinfo.net
@@ -555,7 +557,7 @@
 // @connect gis.uclg.on.ca
 // @connect gis.ulstercountyny.gov
 // @connect gis.vernon-ct.gov
-// @connect gis.victorvilleca.gov
+// @connect gis.wacotx.gov
 // @connect gis.washingtoncountyny.gov
 // @connect gis.washingtoncountytn.org
 // @connect gis.watertownwi.gov
@@ -585,6 +587,7 @@
 // @connect gis1.dot.illinois.gov
 // @connect gis1.georgetowncountysc.org
 // @connect gis1.hamiltoncounty.in.gov
+// @connect gis1.victorvilleca.gov
 // @connect gis11.cama.io
 // @connect gis11.services.ncdot.gov
 // @connect gis2.arlingtontx.gov
@@ -623,13 +626,13 @@
 // @connect gisdata.kingcounty.gov
 // @connect gisdata.pandai.com
 // @connect gisdata.pima.gov
+// @connect gisdata.strathcona.ca
 // @connect gisdemo1.cdmsmith.com
 // @connect gisdemo2.cdmsmith.com
 // @connect gisentapp01.highpointnc.gov
 // @connect gisext.lincoln.ne.gov
 // @connect gisext.saskatoon.ca
 // @connect gisext2.cnv.org
-// @connect gishost.cdmsmithgis.com
 // @connect gisinfo.co.portage.wi.gov
 // @connect gisinfo.co.walworth.wi.us
 // @connect gisinfo.lawrencevillega.org
@@ -650,6 +653,7 @@
 // @connect gismaps.guelph.ca
 // @connect gismaps.hctra.org
 // @connect gismaps.kingcounty.gov
+// @connect gismaps.myescambia.com
 // @connect gismaps.onslowcountync.gov
 // @connect gismaps.redwoodcity.org
 // @connect gismaps.sedgwickcounty.org
@@ -663,7 +667,6 @@
 // @connect gisportal.champaignil.gov
 // @connect gisportal.co.jefferson.id.us
 // @connect gisportal.co.madison.il.us
-// @connect gisportal.dorchestercounty.net
 // @connect gisportal.dot.ct.gov
 // @connect gisportal.fnsb.gov
 // @connect gisportal.fortbendcountytx.gov
@@ -689,14 +692,11 @@
 // @connect gisservices.co.anoka.mn.us
 // @connect gisservices.douglasnv.us
 // @connect gisservices.halff.com
-// @connect gisservices.its.ny.gov
 // @connect gisservices.oakgov.com
 // @connect gisservices.surrey.ca
 // @connect gisservices.wyoroad.info
-// @connect gisservices2.suffolkcountyny.gov
 // @connect gissites4.centrecountypa.gov
 // @connect gissvr.watgov.org
-// @connect gisweb-18.ci.killeen.tx.us
 // @connect gisweb-adapters.bcpa.net
 // @connect gisweb.albemarle.org
 // @connect gisweb.birminghamal.gov
@@ -732,13 +732,13 @@
 // @connect ihost.tularecounty.ca.gov
 // @connect imap.klickitatcounty.org
 // @connect intervector.leoncountyfl.gov
-// @connect jeffarcgis.jeffersoncountywi.gov
 // @connect johnsongis.integritygis.com
 // @connect joplingis.org
 // @connect k3gis.com
 // @connect kanplan.ksdot.gov
 // @connect kartes.cerema.fr
 // @connect kenhagis.kenha.co.ke
+// @connect killeengis.killeentexas.gov
 // @connect kygisserver.ky.gov
 // @connect lacledegis.integritygis.com
 // @connect lafayettegis.integritygis.com
@@ -747,6 +747,7 @@
 // @connect lcenggis.co.lucas.oh.us
 // @connect lcmaps.lanecounty.org
 // @connect lee-arcgis.leecountync.gov
+// @connect legacygis.nassaucountyny.gov
 // @connect lincolngis.integritygis.com
 // @connect live.maps-gis.ca
 // @connect livingatlas.esri.in
@@ -801,6 +802,7 @@
 // @connect maps.bannockcounty.us
 // @connect maps.bayfieldcounty.wi.gov
 // @connect maps.bcad.org
+// @connect maps.bcohio.gov
 // @connect maps.belmont.gov
 // @connect maps.berkeleywv.org
 // @connect maps.blainecountyid.gov
@@ -811,7 +813,6 @@
 // @connect maps.brla.gov
 // @connect maps.brookhavenga.gov
 // @connect maps.bryantx.gov
-// @connect maps.butlercountyauditor.org
 // @connect maps.cambridge.ca
 // @connect maps.canyonco.org
 // @connect maps.capturecama.com
@@ -868,6 +869,7 @@
 // @connect maps.dsm.city
 // @connect maps.durham.ca
 // @connect maps.elbertcounty-co.gov
+// @connect maps.escpa.org
 // @connect maps.etcog.org
 // @connect maps.evansvillegis.com
 // @connect maps.fayetteville-ar.gov
@@ -961,9 +963,7 @@
 // @connect maps.washcowisco.gov
 // @connect maps.whiterockcity.ca
 // @connect maps1.brampton.ca
-// @connect maps1.eriecounty.oh.gov
 // @connect maps1.larimer.org
-// @connect maps11.eriecounty.oh.gov
 // @connect maps2.bgadd.org
 // @connect maps2.cattco.org
 // @connect maps2.ci.euless.tx.us
@@ -974,10 +974,8 @@
 // @connect maps2.vcgov.org
 // @connect maps200.utahcounty.gov
 // @connect maps6.stlouis-mo.gov
-// @connect maps7.eriecounty.oh.gov
 // @connect maps8.eriecounty.oh.gov
 // @connect mapsdep.nj.gov
-// @connect mapsdev.hamiltontn.gov
 // @connect mapserv.cityofloveland.org
 // @connect mapserv.mesquitenv.gov
 // @connect mapservice.gov.in
@@ -1014,9 +1012,9 @@
 // @connect newtongis.integritygis.com
 // @connect nhgeodata.unh.edu
 // @connect nobgis.cityofnoblesville.org
-// @connect northlake.halff.com
 // @connect nsgiwa.novascotia.ca
 // @connect nspdcwebsrv.csuchico.edu
+// @connect nysgeohub.ny.gov
 // @connect oc17maps.co.oconto.wi.us
 // @connect ocgis4.ocfl.net
 // @connect oncorng.co.ontario.ny.us
@@ -1043,6 +1041,7 @@
 // @connect programs.iowadnr.gov
 // @connect propertyviewer.andersoncountysc.org
 // @connect proxy2.roktech.net
+// @connect psearch.kitsap.gov
 // @connect psportal.harrisoncountywv.com
 // @connect pubgis.ci.lubbock.tx.us
 // @connect public.co.wasco.or.us
@@ -1065,6 +1064,7 @@
 // @connect salinegis.integritygis.com
 // @connect saludacountysc.net
 // @connect sccgis.santacruzcountyca.gov
+// @connect scgis.shelbycountytn.gov
 // @connect scgis.summitoh.net
 // @connect scgisa.starkcountyohio.gov
 // @connect sdgis.sd.gov
@@ -1126,7 +1126,7 @@
 // @connect wcg-gisweb.co.worcester.md.us
 // @connect wcgis3.co.winnebago.wi.us
 // @connect wcgisweb.washoecounty.us
-// @connect wcohgis.woodcountyohio.gov
+// @connect wcohiogis.woodcountyohio.gov
 // @connect web.binghamid.gov
 // @connect web2.co.ottertail.mn.us
 // @connect web2.kcsgis.com
@@ -1609,6 +1609,20 @@
   display: none;
 }
 
+.wme-gis-panel .gis-source-count {
+  flex-shrink: 0;
+  align-self: center;
+  margin: 0 0 0 6px;
+  padding: 0 6px;
+  border-radius: 9px;
+  background: #e6eef7;
+  color: #2a5d8f;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  cursor: default;
+}
+
 .wme-gis-panel .action-links {
   font-size: 11px;
   margin-bottom: 8px;
@@ -1758,6 +1772,56 @@
 
 .wme-gis-panel .settings-section.collapsed .settings-section-body {
   display: none;
+}
+
+/* Layer Groupings on the Layers tab */
+.wme-gis-panel .gis-layer-groupings {
+  margin: 8px 0;
+}
+
+.wme-gis-panel .gis-layer-groupings .settings-section-header {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+}
+
+.wme-gis-panel .gis-layer-groupings .settings-section-body {
+  display: grid;
+  gap: 6px;
+}
+
+.wme-gis-panel .gis-layer-groupings.collapsed .settings-section-body {
+  display: none;
+}
+
+.wme-gis-panel .gis-layer-groupings select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 7px 6px;
+  border: 1px solid;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.wme-gis-panel .gis-layer-groupings .grouping-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 5px;
+}
+
+.wme-gis-panel .gis-layer-groupings .btn-full,
+.wme-gis-panel .gis-layer-groupings .btn-secondary-modern {
+  padding: 7px 6px;
+  font-size: 11px;
+  min-width: 0;
+}
+
+.wme-gis-panel .gis-layer-groupings button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
 }
 
 /* Setting Item Block */
@@ -2192,6 +2256,11 @@
   color: #e8eaed;
 }
 
+[wz-theme="dark"] .wme-gis-panel .gis-source-count {
+  background: #2f3b4a;
+  color: #9fc3ea;
+}
+
 [wz-theme="dark"] .wme-gis-panel .action-links {
   color: #b7babf;
 }
@@ -2507,7 +2576,8 @@
   // **************************************************************************************************************
   const SHOW_UPDATE_MESSAGE = true;
   const SCRIPT_VERSION_CHANGES = [
-    '💾 Fixed saving new layer groups. They now persist to storage right away.',
+    'Moved Layer Groupings to the Layers Tab! - Thanks G_W1Z',
+    'Multi-source layers: one checkbox can now draw several data feeds, each with its own filter, style, and zoom.',
   ];
 
   const GF_URL = 'https://greasyfork.org/scripts/369632-wme-gis-layers';
@@ -3001,6 +3071,7 @@
    * @property {boolean} removeNewLines - Whether to remove new lines from names/labels.
    * @property {Object.<string, boolean>} collapsedSections - Map of section names (region codes, etc) to collapsed state.
    * @property {Object.<string, LayerGroupSettings>} layerGroups - Map of group names to per-group settings.
+   * @property {boolean} layerGroupingsCollapsed - Whether the Layers tab groupings section is collapsed.
    * @property {string} addrLabelDisplay - Display mode for address labels ("all" in this sample).
    * @property {string} socrataAppToken - Token for Socrata API access.
    * @property {string} fontFamily - Font family for GIS layer labels (e.g., "Arial, sans-serif", "inherit").
@@ -3018,6 +3089,8 @@
    * @type {Settings }
    */
   let settings = /** @type {any} */ ({});
+  let selectedLayerGroup = null;
+  let layerGroupAction = null;
 
   /** @type {boolean} */
   let ignoreFetch = false;
@@ -3474,6 +3547,7 @@
       removeNewLines: false,
       collapsedSections: {},
       layerGroups: {},
+      layerGroupingsCollapsed: false,
       addrLabelDisplay: 'all',
       socrataAppToken: '',
       fontFamily: 'inherit',
@@ -4008,6 +4082,52 @@
   }
 
   /**
+   * Builds a source (one data feed under a layer key) from a parsed sheet row.
+   * @param {Object} def - Parsed layer definition from one sheet row.
+   * @returns {Object} Source holding only the per-feed fields.
+   */
+  function toSource(def) {
+    const fields = ['url', 'where', 'labelFields', 'processLabel', 'style', 'isRoadLayer', 'platform', 'hostname', 'visibleAtZoom', 'labelsVisibleAtZoom', 'labelProcessingError'];
+    return Object.fromEntries(fields.map((key) => [key, def[key]]));
+  }
+
+  /**
+   * Returns the sources of a layer. A layer without a `sources` array is its own single source.
+   * @param {GisLayer} gisLayer
+   * @returns {Object[]}
+   */
+  function sourcesOf(gisLayer) {
+    return Array.isArray(gisLayer.sources) && gisLayer.sources.length ? gisLayer.sources : [gisLayer];
+  }
+
+  /**
+   * Adds a sheet row sharing an existing layer id as another source. Exact duplicate feeds are skipped.
+   * @param {GisLayer} layer - Layer already registered under this id.
+   * @param {Object} def - Parsed sheet row with the same id.
+   * @returns {void}
+   */
+  function addSourceToLayer(layer, def) {
+    const source = toSource(def);
+    const keyOf = (s) => JSON.stringify([s.url, s.where, s.style, s.labelFields]);
+    if (!layer.sources.some((s) => keyOf(s) === keyOf(source))) {
+      layer.sources.push(source);
+    }
+  }
+
+  /**
+   * Expands a layer into one view per source for fetching. Each view keeps the layer `id`
+   * (the checkbox key) and adds `sourceIdx`. Sources without a URL or outside their zoom range are dropped.
+   * @param {GisLayer} gisLayer
+   * @param {number} zoom
+   * @returns {Object[]}
+   */
+  function expandToSources(gisLayer, zoom) {
+    return sourcesOf(gisLayer)
+      .map((source, sourceIdx) => ({ ...gisLayer, ...source, sourceIdx }))
+      .filter((view) => view.url?.trim() && zoom >= getGisLayerVisibleAtZoom(view));
+  }
+
+  /**
    * Calculates the zoom level at which labels for a GIS layer should become visible.
    * If the layer has a non-null 'labelsVisibleAtZoom' property, computes the offset from the layer's 'visibleAtZoom'
    * (with a fallback to a default if 'visibleAtZoom' is missing).
@@ -4118,8 +4238,8 @@
         continue;
       }
 
-      // Check zoom visibility if required
-      if (checkZoomVisibility && zoom < getGisLayerVisibleAtZoom(gisLayer)) {
+      // Check zoom visibility if required (fetchable if any source is visible at this zoom)
+      if (checkZoomVisibility && zoom < Math.min(...sourcesOf(gisLayer).map((source) => getGisLayerVisibleAtZoom({ id: gisLayer.id, visibleAtZoom: source.visibleAtZoom })))) {
         continue;
       }
 
@@ -4462,6 +4582,7 @@
     feature.properties = {
       ...feature.properties,
       layerID: gisLayer.id,
+      sourceIdx: gisLayer.sourceIdx ?? 0,
       label,
     };
     feature.id = generateFeatureId();
@@ -4897,7 +5018,8 @@
     // Separate out features belonging to this layer vs. those not
     const { featureIdsToRemove, remainingFeatures } = sourceCollection.reduce(
       (acc, feature) => {
-        if (feature.properties.layerID === gisLayer.id) {
+        // Replace only this source's features, so other sources under the same layer key are kept
+        if (feature.properties.layerID === gisLayer.id && (feature.properties.sourceIdx ?? 0) === (gisLayer.sourceIdx ?? 0)) {
           acc.featureIdsToRemove.push(feature.id);
         } else {
           acc.remainingFeatures.push(feature);
@@ -5884,37 +6006,56 @@
     lastToken.cancel = true;
     lastToken = { cancel: false, features: [], layersProcessed: 0 };
 
-    // Reset UI layer status
-    $('.gis-subL1-layer-label').css({});
 
     let _layersCleared = false;
     let layersToFetch = [];
+    let fetchViews = []; // one entry per (layer, source) that will be fetched
 
-    // 2. Remove map features for layers that won't be fetched
+    // 2. Remove map features for layers/sources that won't be fetched
+    const zoom = await sdk.Map.getZoomLevel();
     if (!_layersCleared) {
       _layersCleared = true;
       layersToFetch = await getFetchableLayers(true, true);
+      fetchViews = layersToFetch.flatMap((gisLayer) => expandToSources(gisLayer, zoom));
+
+      // Reset label state for layers being fetched, so colors reflect only this fetch
+      [...new Set(fetchViews.map((view) => view.id))].forEach((id) => $(`#gis-layer-${id}-container > label`).css('color', '').attr('title', ''));
+
+      // Layer id -> source indexes that are still being fetched
+      const activeSources = new Map();
+      fetchViews.forEach((view) => {
+        if (!activeSources.has(view.id)) activeSources.set(view.id, new Set());
+        activeSources.get(view.id).add(view.sourceIdx);
+      });
+
+      // Removes matching features from both the default and road SDK layers
+      const clearFeatures = async (shouldRemove) => {
+        for (const isRoad of [false, true]) {
+          const collection = isRoad ? roadFeatures : defaultFeatures;
+          const featureIds = collection.filter(shouldRemove).map((f) => f.id);
+          if (featureIds.length) {
+            const layerName = isRoad ? ROAD_LAYER_NAME : DEFAULT_LAYER_NAME;
+            await sdk.Map.removeFeaturesFromLayer({ layerName, featureIds });
+            const remaining = collection.filter((f) => !featureIds.includes(f.id));
+            if (isRoad) roadFeatures = remaining;
+            else defaultFeatures = remaining;
+          }
+        }
+      };
 
       for (const gisLayer of _gisLayers) {
         if (!layersToFetch.includes(gisLayer)) {
-          let featureCollection = gisLayer.isRoadLayer ? roadFeatures : defaultFeatures;
-          const layerName = gisLayer.isRoadLayer ? ROAD_LAYER_NAME : DEFAULT_LAYER_NAME;
-          const featureIds = featureCollection.filter((f) => f.properties.layerID === gisLayer.id).map((f) => f.id);
-          if (featureIds.length) {
-            await sdk.Map.removeFeaturesFromLayer({ layerName, featureIds });
-            featureCollection = featureCollection.filter((f) => !featureIds.includes(f.id));
-            if (gisLayer.isRoadLayer) {
-              roadFeatures = featureCollection;
-            } else {
-              defaultFeatures = featureCollection;
-            }
-          }
+          await clearFeatures((f) => f.properties.layerID === gisLayer.id);
+        } else {
+          // Layer is fetched, but drop features from any source that is now out of range
+          const keep = activeSources.get(gisLayer.id) || new Set();
+          await clearFeatures((f) => f.properties.layerID === gisLayer.id && !keep.has(f.properties.sourceIdx ?? 0));
         }
       }
     }
 
-    // **EARLY EXIT: No layers to fetch**
-    if (layersToFetch.length === 0) {
+    // **EARLY EXIT: No sources to fetch**
+    if (fetchViews.length === 0) {
       await filterLayerCheckboxes(); // Update UI for layers coming into view
       logDebug('No layers to fetch!');
       return;
@@ -5925,11 +6066,10 @@
     let layersProcessedCount = 0;
     let successCount = 0;
     const extentWGS84 = await getMapExtent('wgs84');
-    const zoom = await sdk.Map.getZoomLevel();
 
     // Group the layers that need fetching by host so requests can be batched for concurrency limiting
     const layersByHost = {};
-    layersToFetch.forEach((gisLayer) => {
+    fetchViews.forEach((gisLayer) => {
       const hostname = gisLayer.hostname;
       if (!layersByHost[hostname]) {
         layersByHost[hostname] = [];
@@ -6204,6 +6344,7 @@
 
       // Build structured results for debugging/logging/user feedback
       const hostResultsSummary = {};
+      const failuresById = {}; // layer id -> failed sources, used for the label state
       allHostResults.forEach(({ hostname, results }) => {
         const successful = [];
         const failed = [];
@@ -6236,6 +6377,10 @@
             if (result.reason.type === 'cancelled') {
               logDebug(`Layer ${layer.id} request was cancelled`);
             } else {
+              failuresById[layer.id] = [
+                ...(failuresById[layer.id] || []),
+                { sourceIdx: layer.sourceIdx ?? 0, hostname: layer.hostname, message: result.reason.error?.message || result.reason.message || 'Unknown error' },
+              ];
               failed.push({
                 ...layerInfo,
                 fetchUrl: result.reason.fetchUrl,
@@ -6254,11 +6399,26 @@
         };
       });
 
+      // Final label state per layer: green (no failures, set during drawing), amber (some sources failed), red (every source failed)
+      const totalSources = {};
+      fetchViews.forEach((view) => {
+        totalSources[view.id] = (totalSources[view.id] || 0) + 1;
+      });
+      Object.entries(failuresById).forEach(([id, failures]) => {
+        const $label = $(`#gis-layer-${id}-container > label`);
+        const details = failures.map((f) => `Source ${f.sourceIdx + 1} (${f.hostname}): ${f.message}`).join('\n');
+        if (failures.length === totalSources[id]) {
+          $label.css('color', 'red').attr('title', `All sources failed:\n${details}`);
+        } else {
+          $label.css('color', '#e08a00').attr('title', `${failures.length} of ${totalSources[id]} sources failed:\n${details}`);
+        }
+      });
+
       // Log/Show final summary by host
-      logDebug(`Fetch completed - ${successCount}/${layersToFetch.length} layers:`, hostResultsSummary);
+      logDebug(`Fetch completed - ${successCount}/${fetchViews.length} sources:`, hostResultsSummary);
 
       // If in popup mode and everything is processed, refresh popup
-      if (layersProcessedCount === layersToFetch.length && isPopupVisible) {
+      if (layersProcessedCount === fetchViews.length && isPopupVisible) {
         updatePopup(layerLabels);
       }
     } catch (error) {
@@ -6596,18 +6756,20 @@
    */
 
   async function initLayer() {
+    // One rule per source, so each feed under a layer key can have its own style
     const rules = _gisLayers
-      .filter((gisLayer) => gisLayer.style && gisLayer.style !== 'roads')
-      .map((gisLayer) => {
+      .flatMap((gisLayer) => sourcesOf(gisLayer).map((source, sourceIdx) => ({ gisLayer, source, sourceIdx })))
+      .filter(({ source }) => source.style && source.style !== 'roads')
+      .map(({ gisLayer, source, sourceIdx }) => {
         let style;
-        if (LAYER_STYLES.hasOwnProperty(gisLayer.style)) {
-          style = LAYER_STYLES[gisLayer.style];
+        if (LAYER_STYLES.hasOwnProperty(source.style)) {
+          style = LAYER_STYLES[source.style];
         } else {
-          style = gisLayer.style;
+          style = source.style;
         }
         return {
           // `zoomLevel` is available in the predicate by the SDK as of v2.306
-          predicate: (featureProperties, zoomLevel) => featureProperties.layerID === gisLayer.id,
+          predicate: (featureProperties, zoomLevel) => featureProperties.layerID === gisLayer.id && (featureProperties.sourceIdx ?? 0) === sourceIdx,
           style,
         };
       });
@@ -6850,7 +7012,7 @@
       ),
     );
 
-    $regionSelector.append($regionHeader, $regionBody, $clearAllRow, $filterRow);
+    $regionSelector.append($regionHeader, $regionBody, $clearAllRow, buildLayerGroupingsSection(), $filterRow);
 
     // ========== SEARCH BAR ==========
     const $searchContainer = $('<div>', { style: 'padding:0;position:relative;margin-bottom:10px;' }).append(
@@ -6931,6 +7093,9 @@
       layersForRegion.forEach((gisLayer) => {
         const id = `gis-layer-${gisLayer.id}`;
         const isChecked = settings?.visibleLayers?.includes(gisLayer.id);
+        // Count pill for layers grouping more than one source; a sibling of the label so label colors and title are untouched
+        const sourceCount = sourcesOf(gisLayer).length;
+        const $sourcePill = sourceCount > 1 ? $('<span>', { class: 'gis-source-count', title: `${sourceCount} sources in this layer group` }).text(sourceCount) : '';
         const $layerItem = $('<div>', {
           class: 'controls-container layer-item',
           id: `${id}-container`,
@@ -6950,6 +7115,7 @@
           })
             .text(`${gisLayer.name}${gisLayer.restrictTo ? ' *' : ''}`)
             .attr('title', gisLayer.restrictTo ? `Restricted to: ${gisLayer.restrictTo}` : ''),
+          $sourcePill,
         );
 
         $layersContainer.append($layerItem);
@@ -7176,15 +7342,12 @@
    * - Labels: Address display options (HN, Street, Both, None), font family/size selectors
    * - Label Popup: Show/Hide toggle for the layer labels popup window
    * - Appearance: Fill parcels toggle for polygon rendering style
-   * - Custom Groups: Manage saved layer/region groups, Load All Layers button
    * - Tyler/Socrata Token: API token management with save/remove functionality
    *
    * Features:
    * - Pill-style radio buttons for address display and popup visibility
    * - Dropdown selectors for font family and numeric input for font size
    * - Token input field with password masking when saved
-   * - "Manage Custom Groups" button to open group manager dialog
-   * - "Load All Layers" button for bulk layer loading
    * - Modern blue theme with consistent styling across all controls
    * - Full dark mode support matching WME Editor theme
    *
@@ -7193,7 +7356,7 @@
    * - settings: Object containing UI/user state/settings (addrLabelDisplay, fontFamily, fontSize, fillParcels, socrataAppToken, etc.)
    * - SCRIPT_AUTHOR: String for author/contact (for tooltips)
    * - jQuery ($)
-   * - Event/callback handlers: onFillParcelsCheckedChanged, onGisAddrDisplayChange, openLayerGroupManagerDialog, saveSettingsToStorage, loadSpreadsheetAsync, initTab, logDebug, logError, togglePopupVisibility
+   * - Event/callback handlers: onFillParcelsCheckedChanged, onGisAddrDisplayChange, saveSettingsToStorage, logDebug, logError, togglePopupVisibility
    * - isPopupVisible: Boolean flag for popup state (mutated)
    *
    * Side Effects:
@@ -7322,26 +7485,6 @@
     $displayBody.append($fillParcelsToggle);
     $displaySection.append($displayHeader, $displayBody);
 
-    // ========== LAYER GROUPINGS SECTION (Collapsed by default) ==========
-    const $groupingsSection = $('<div>', { class: 'settings-section collapsed' });
-    const $groupingsHeader = $('<div>', { class: 'settings-section-header' }).append(
-      $('<div>', { class: 'settings-section-title' }).append($('<i>', { class: 'fa fa-layer-group' }), $('<span>').text('Layer Groupings')),
-      $('<i>', { class: 'fa fa-chevron-down section-toggle-icon' }),
-    );
-    const $groupingsBody = $('<div>', { class: 'settings-section-body' });
-
-    $groupingsBody.append(
-      $('<p>', { class: 'section-description' }).text('Save and manage your custom layer configurations for quick recall.'),
-      $('<button>', { id: 'gis-manager-launch-btn', class: 'btn-full' }).append($('<i>', { class: 'fa fa-cog' }), 'Manage Custom Groups'),
-      $('<button>', {
-        id: 'gis-load-all-btn',
-        class: 'btn-full',
-        style: 'margin-top:8px;background:linear-gradient(to bottom, #5d934a 0%, #548342 100%);border:1px solid #406927;',
-        title: 'Load ALL country/state/region layers for custom grouping (slower)',
-      }).append($('<i>', { class: 'fa fa-download' }), 'Load All Layers'),
-    );
-    $groupingsSection.append($groupingsHeader, $groupingsBody);
-
     // ========== API TOKENS SECTION (Collapsed by default) ==========
     const $tokensSection = $('<div>', { class: 'settings-section collapsed' });
     const $tokensHeader = $('<div>', { class: 'settings-section-header' }).append(
@@ -7374,7 +7517,7 @@
     $tokensSection.append($tokensHeader, $tokensBody);
 
     // ========== ASSEMBLE ALL SECTIONS ==========
-    $settingsContainer.append($labelsSection, $displaySection, $groupingsSection, $tokensSection);
+    $settingsContainer.append($labelsSection, $displaySection, $tokensSection);
 
     // Clear and set the settings panel
     $('#panel-gis-layers-settings').empty().append($settingsContainer);
@@ -7382,7 +7525,7 @@
     // ========== EVENT HANDLERS ==========
 
     // Collapsible section headers
-    $('.settings-section-header').on('click', function () {
+    $settingsContainer.find('.settings-section-header').on('click', function () {
       $(this).closest('.settings-section').toggleClass('collapsed');
     });
 
@@ -7437,24 +7580,6 @@
 
     // Fill parcels toggle
     $('#fill-parcels').on('change', onFillParcelsCheckedChanged);
-
-    // Manage Custom Groups button
-    $('#gis-manager-launch-btn').on('click', openLayerGroupManagerDialog);
-
-    // Load All Layers button
-    $('#gis-load-all-btn').on('click', async function () {
-      $(this).prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Loading...');
-      try {
-        await loadSpreadsheetAsync('ALL', 'ALL');
-        await initTab(false);
-        logDebug('All layers loaded!');
-        alert('All layers loaded successfully!');
-      } catch (e) {
-        logError(`Error in load all Layers: ${e.message || e}`);
-        alert(`Failed to load all layers: ${e.message || e}`);
-      }
-      $(this).prop('disabled', false).html('<i class="fa fa-download"></i> Load All Layers');
-    });
 
     // Save/Remove Token button (toggles based on whether token is set)
     $('#save-socrata-token-btn')
@@ -7623,6 +7748,145 @@
   }
 
   /**
+   * Whether a name refers to an actual saved group, not an inherited property.
+   */
+  function hasLayerGroup(name) {
+    return typeof name === 'string' && Object.prototype.hasOwnProperty.call(settings.layerGroups || {}, name);
+  }
+
+  function populateSavedLayerGroups($select, selected) {
+    const names = Object.keys(settings.layerGroups || {});
+    $select.empty().append(
+      $('<option>', { disabled: true, selected: true, text: names.length ? 'Select group...' : 'No groups saved' }),
+    );
+    names.forEach((name) => {
+      $select.append($('<option>', { value: name, text: name, title: name }));
+    });
+    if (hasLayerGroup(selected)) $select.val(selected);
+  }
+
+  /**
+   * Refresh sidebar controls after saving, deleting, loading, or rebuilding.
+   */
+  function refreshLayerGroupings() {
+    const $select = $('#gis-inline-layer-group-select');
+    if (!hasLayerGroup(selectedLayerGroup)) selectedLayerGroup = null;
+    populateSavedLayerGroups($select, selectedLayerGroup);
+    const busy = layerGroupAction !== null;
+    $select.prop('disabled', busy || !Object.keys(settings.layerGroups || {}).length);
+    $('#gis-inline-layer-group-load')
+      .prop('disabled', busy || !hasLayerGroup(selectedLayerGroup))
+      .text(layerGroupAction === 'group' ? 'Loading...' : 'Load Group');
+    $('#gis-manager-launch-btn').prop('disabled', busy);
+    $('#gis-load-all-btn')
+      .prop('disabled', busy)
+      .text(layerGroupAction === 'all' ? 'Loading...' : 'Load All Layers');
+    $('#gis-layer-group-dialog button').prop('disabled', busy);
+  }
+
+  /**
+   * Build the grouping section on the Layers tab. All handlers belong to its
+   * newly created nodes, so rebuilding the tab needs no global listeners.
+   */
+  function buildLayerGroupingsSection() {
+    const $section = $('<div>', { class: 'settings-section gis-layer-groupings' })
+      .toggleClass('collapsed', settings.layerGroupingsCollapsed === true);
+    const $header = $('<button>', {
+      type: 'button',
+      class: 'settings-section-header',
+      'aria-controls': 'gis-inline-groupings-body',
+      'aria-expanded': String(settings.layerGroupingsCollapsed !== true),
+    }).append(
+      $('<span>', { class: 'settings-section-title' }).append($('<i>', { class: 'fa fa-folder-open', 'aria-hidden': 'true' }), $('<span>').text('Layer Groupings')),
+      $('<i>', { class: 'fa fa-chevron-down section-toggle-icon', 'aria-hidden': 'true' }),
+    ).on('click', function () {
+      settings.layerGroupingsCollapsed = !$section.hasClass('collapsed');
+      $section.toggleClass('collapsed', settings.layerGroupingsCollapsed);
+      $header.attr('aria-expanded', String(!settings.layerGroupingsCollapsed));
+      persistSettingsToStorage();
+    });
+    const $select = $('<select>', {
+      id: 'gis-inline-layer-group-select',
+      class: 'gis-dialog-select',
+      'aria-label': 'Saved layer group',
+    }).on('change', function () {
+      selectedLayerGroup = $(this).val();
+      $('#gis-inline-layer-group-load').prop('disabled', layerGroupAction !== null || !hasLayerGroup(selectedLayerGroup));
+    });
+    populateSavedLayerGroups($select, selectedLayerGroup);
+    const busy = layerGroupAction !== null;
+    $select.prop('disabled', busy || !Object.keys(settings.layerGroups || {}).length);
+    const $load = $('<button>', {
+      type: 'button', id: 'gis-inline-layer-group-load', class: 'btn-full',
+      disabled: busy || !hasLayerGroup(selectedLayerGroup),
+    }).text(layerGroupAction === 'group' ? 'Loading...' : 'Load Group').on('click', async function () {
+      await loadSavedLayerGroup(selectedLayerGroup);
+    });
+    const $manage = $('<button>', {
+      type: 'button', id: 'gis-manager-launch-btn', class: 'btn-secondary-modern', disabled: busy,
+      title: 'Save, overwrite, delete or clear layer groups',
+    }).text('Manage Groups').on('click', openLayerGroupManagerDialog);
+    const $all = $('<button>', {
+      type: 'button', id: 'gis-load-all-btn', class: 'btn-full', disabled: busy,
+      style: 'background:linear-gradient(to bottom, #5d934a 0%, #548342 100%);border:1px solid #406927;',
+      title: 'Load ALL country/state/region layers for custom grouping (slower)',
+    }).text(layerGroupAction === 'all' ? 'Loading...' : 'Load All Layers').on('click', async function () {
+      if (layerGroupAction !== null) return;
+      layerGroupAction = 'all';
+      refreshLayerGroupings();
+      try {
+        await loadSpreadsheetAsync('ALL', 'ALL');
+        await initTab(false);
+        logDebug('All layers loaded!');
+        alert('All layers loaded successfully!');
+      } catch (e) {
+        logError(`Error in load all Layers: ${e.message || e}`);
+        alert(`Failed to load all layers: ${e.message || e}`);
+      } finally {
+        layerGroupAction = null;
+        refreshLayerGroupings();
+      }
+    });
+    return $section.append(
+      $header,
+      $('<div>', { id: 'gis-inline-groupings-body', class: 'settings-section-body' })
+        .append($select, $('<div>', { class: 'grouping-actions' }).append($load, $manage), $all),
+    );
+  }
+
+  /**
+   * Shared native loading action for the sidebar and group manager.
+   * Retains the existing GIS-L group settings and initialization sequence.
+   */
+  async function loadSavedLayerGroup(group) {
+    if (layerGroupAction !== null || !hasLayerGroup(group)) return false;
+    selectedLayerGroup = group;
+    layerGroupAction = 'group';
+    refreshLayerGroupings();
+    try {
+      const grp = settings.layerGroups[group];
+      settings.selectedSubL1 = [...grp.selectedSubL1];
+      settings.visibleLayers = [...grp.visibleLayers];
+      settings.collapsedSections = { ...grp.collapsedSections };
+      settings.addrLabelDisplay = grp.addrLabelDisplay;
+      settings.fillParcels = grp.fillParcels;
+      if (grp.fontFamily !== undefined) settings.fontFamily = grp.fontFamily;
+      if (grp.fontSize !== undefined) settings.fontSize = grp.fontSize;
+      await saveSettingsToStorage();
+      loadSettingsFromStorage();
+      await initGui(false);
+      return true;
+    } catch (e) {
+      logError(`Error loading layer group: ${e.message || e}`);
+      alert(`Failed to load layer group: ${e.message || e}`);
+      return false;
+    } finally {
+      layerGroupAction = null;
+      refreshLayerGroupings();
+    }
+  }
+
+  /**
    * Opens the GIS Layer Group Manager dialog for managing saved layer/region groups.
    *
    * Features:
@@ -7714,7 +7978,7 @@
             const name = prompt('Enter a name for this group:');
             if (!name || !name.trim()) return;
             settings.layerGroups = settings.layerGroups || {};
-            if (settings.layerGroups[name]) {
+            if (hasLayerGroup(name)) {
               if (confirm('Group "' + name + '" exists. Overwrite?')) {
                 await doSaveGroup(name, true);
               }
@@ -7727,7 +7991,7 @@
              * @returns {Promise<void>}
              */
             async function doSaveGroup(groupName, overwritten) {
-              settings.layerGroups[groupName] = {
+              Object.defineProperty(settings.layerGroups, groupName, { configurable: true, enumerable: true, writable: true, value: {
                 selectedSubL1: [...settings.selectedSubL1],
                 visibleLayers: [...settings.visibleLayers],
                 collapsedSections: { ...settings.collapsedSections },
@@ -7735,11 +7999,12 @@
                 fillParcels: settings.fillParcels,
                 fontFamily: settings.fontFamily,
                 fontSize: settings.fontSize,
-              };
+              } });
               // Must await: saveSettingsToStorage writes to localStorage only after an async shortcut read.
               await saveSettingsToStorage();
               loadSettingsFromStorage();
               populateGroupSelect();
+              refreshLayerGroupings();
               alert('Layer group saved as "' + groupName + '"' + (overwritten ? ' (overwritten)' : ''));
             }
           }),
@@ -7764,16 +8029,7 @@
      * @returns {void}
      */
     function populateGroupSelect() {
-      $groupSelect.empty();
-      const groups = settings.layerGroups || {};
-      if (Object.keys(groups).length === 0) {
-        $groupSelect.append($('<option>', { disabled: true, selected: true, text: 'No groups saved' }));
-        return;
-      }
-      $groupSelect.append($('<option>', { selected: true, disabled: true, text: 'Select group...' }));
-      Object.keys(groups).forEach((groupName) => {
-        $groupSelect.append($('<option>', { value: groupName, text: groupName, title: groupName }));
-      });
+      populateSavedLayerGroups($groupSelect, selectedLayerGroup);
     }
     populateGroupSelect();
 
@@ -7791,7 +8047,7 @@
           .text('Load Group')
           .on('click', async function () {
             const group = $groupSelect.val();
-            if (typeof group !== 'string' || !(settings.layerGroups && settings.layerGroups[group])) {
+            if (!hasLayerGroup(group)) {
               if (typeof WazeWrap !== 'undefined' && WazeWrap.Alerts && typeof WazeWrap.Alerts.info === 'function') {
                 WazeWrap.Alerts.info(scriptName, 'Please select a group to load.');
               } else {
@@ -7799,18 +8055,7 @@
               }
               return;
             }
-            const grp = settings.layerGroups[group];
-            settings.selectedSubL1 = [...grp.selectedSubL1];
-            settings.visibleLayers = [...grp.visibleLayers];
-            settings.collapsedSections = { ...grp.collapsedSections };
-            settings.addrLabelDisplay = grp.addrLabelDisplay;
-            settings.fillParcels = grp.fillParcels;
-            if (grp.fontFamily !== undefined) settings.fontFamily = grp.fontFamily;
-            if (grp.fontSize !== undefined) settings.fontSize = grp.fontSize;
-            await saveSettingsToStorage();
-            loadSettingsFromStorage();
-            await initGui(false);
-            $dlg.remove();
+            if (await loadSavedLayerGroup(group)) $dlg.remove();
           }),
         $('<button>', {
           class: 'GISGroupDlg-btn btn-secondary-modern',
@@ -7819,15 +8064,16 @@
           .text('Delete Group')
           .on('click', async function () {
             const group = $groupSelect.val();
-            if (typeof group !== 'string' || !(settings.layerGroups && settings.layerGroups[group])) {
+            if (!hasLayerGroup(group)) {
               alert('Please select a group to delete.');
               return;
             }
             if (confirm('Delete group "' + group + '"?\nThis cannot be undone!')) {
               delete settings.layerGroups[group];
-              saveSettingsToStorage();
+              await saveSettingsToStorage();
               loadSettingsFromStorage();
               populateGroupSelect();
+              refreshLayerGroupings();
               alert('Group "' + group + '" deleted.');
             }
           }),
@@ -8185,9 +8431,13 @@
             }
             validSubL1 = regionCodes && countryId === isoCode.toUpperCase() && (regionCodes.has(subL1Upper) || subL1Upper === isoCode.toUpperCase());
           }
-          if (validSubL1 && !layerDef.notAllowed) {
-            const layerExists = typeof _gisLayers !== 'undefined' && _gisLayers.some((existingLayer) => existingLayer.id === layerDef.id);
-            if (!layerExists && typeof _gisLayers !== 'undefined') {
+          if (validSubL1 && !layerDef.notAllowed && typeof _gisLayers !== 'undefined') {
+            // A repeated id is another feed under the same layer key (checkbox), not a duplicate
+            const layer = _gisLayers.find((l) => l.id === layerDef.id);
+            if (layer) {
+              addSourceToLayer(layer, layerDef);
+            } else {
+              layerDef.sources = [toSource(layerDef)];
               _gisLayers.push(layerDef);
             }
           }
